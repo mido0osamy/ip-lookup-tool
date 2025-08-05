@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IP Lookup Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f0f;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1f1f1f;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,255,255,0.3);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+    h1 {
+      color: #00ffff;
+      margin-bottom: 20px;
+    }
+    .info {
+      margin-top: 20px;
+      text-align: left;
+    }
+    .info p {
+      margin: 10px 0;
+      color: #ccc;
+    }
+    .info span {
+      font-weight: bold;
+      color: #00ffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 IP Lookup Tool</h1>
+    <div class="info" id="ipInfo">Loading...</div>
+  </div>
+  <script>
+    async function fetchIPInfo() {
+      const res = await fetch('https://ipapi.co/json/');
+      const data = await res.json();
+      const ipInfo = `
+        <p><span>IP Address:</span> ${data.ip}</p>
+        <p><span>ISP:</span> ${data.org}</p>
+        <p><span>Country:</span> ${data.country_name}</p>
+        <p><span>Region:</span> ${data.region}</p>
+        <p><span>City:</span> ${data.city}</p>
+      `;
+      document.getElementById('ipInfo').innerHTML = ipInfo;
+    }
+    fetchIPInfo();
+  </script>
+</body>
+</html>
